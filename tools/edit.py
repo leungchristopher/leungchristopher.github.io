@@ -39,7 +39,7 @@ def revision(path):
 
 
 def build():
-    subprocess.run([str(BINARY)], cwd=ROOT, check=True, capture_output=True, timeout=30)
+    subprocess.run([str(BINARY), '--with-notes'], cwd=ROOT, check=True, capture_output=True, timeout=30)
 
 
 class Handler(SimpleHTTPRequestHandler):

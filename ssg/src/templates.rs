@@ -69,10 +69,9 @@ pub fn page(p: &Page) -> String {
         }
     };
     let nav = [
-        nav_link("/", "Now", p.path == "/"),
+        nav_link("/", NAME, p.path == "/"),
         nav_link("/projects/", "Projects", p.path.starts_with("/projects/")),
         nav_link("/essays/", "Essays", p.path.starts_with("/essays/")),
-        nav_link("/notes/", "Notes", p.path.starts_with("/notes/")),
         nav_link("/links/", "Recs", p.path.starts_with("/links/")),
         nav_link("/contact/", "Contact", p.path.starts_with("/contact/")),
     ]
@@ -100,7 +99,7 @@ pub fn page(p: &Page) -> String {
     <nav class="site-nav" aria-label="Main navigation">
       {nav}
     </nav>
-    <div class="social">© 2026</div>
+    <div>© 2026</div>
   </footer>
 
 </body>

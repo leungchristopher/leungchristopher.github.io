@@ -38,7 +38,8 @@ struct Essay {
 }
 
 fn main() {
-    if std::env::args().nth(1).as_deref() == Some("--preview") {
+    let mode = std::env::args().nth(1);
+    if mode.as_deref() == Some("--preview") {
         use std::io::Read;
         let mut source = String::new();
         std::io::stdin().read_to_string(&mut source).unwrap();
@@ -277,7 +278,9 @@ fn main() {
     }
 
 
-    let note_urls = notes::build(&content.join("notes"), &out, "");
+    if mode.as_deref() == Some("--with-notes") {
+        notes::build(&content.join("notes"), &out, "");
+    }
 
     // ---- Sitemap ----
     {
@@ -289,7 +292,6 @@ fn main() {
             ("/links/".to_string(), today_iso.clone()),
             ("/contact/".to_string(), today_iso.clone()),
         ];
-        urls.extend(note_urls.iter().map(|u| (u.clone(), today_iso.clone())));
         for e in essays.iter().filter(|e| !e.draft) {
             urls.push((format!("/essays/{}/", e.slug), e.date.iso()));
         }
@@ -316,6 +318,15 @@ fn main() {
     }
     fs::create_dir_all(out.join("assets/js")).unwrap();
     fs::copy(root.join("assets/js/attractors.js"), out.join("assets/js/attractors.js")).unwrap();
+    fs::create_dir_all(out.join("assets/fonts")).unwrap();
+    for name in [
+        "alegreya.woff2", "alegreya-italic.woff2", "alegreya-sc.woff2",
+        "courier-prime.woff2", "alegreya-OFL.txt", "alegreya-sc-OFL.txt",
+        "courier-prime-OFL.txt",
+    ] {
+        let path = Path::new("assets/fonts").join(name);
+        fs::copy(root.join(&path), out.join(&path)).unwrap();
+    }
     let css_src = fs::read_to_string(root.join("assets/css/style.css")).unwrap();
     write(&out, "/assets/css/style.css", &minify::css(&css_src));
 

@@ -16,7 +16,7 @@ Python 3.9+ and Rust/Cargo are required; there are no extra packages to install.
 - Existing notes can be opened from the editor's file list or **Edit this note** on their local page. Unsaved changes trigger a warning before leaving; a stale tab cannot overwrite a newer saved revision.
 - The full Markdown file is editable, including optional existing front matter. New notes use a `# Title` heading. Folder names are displayed as entered; note filenames are derived from titles. Repeated titles in a folder are rejected on save to protect existing files: open the existing note or choose a different title.
 
-Visitors see `/notes/`, with one directory level per page. Subfolders must be opened to see their contents. All notes in this directory are public when published.
+The local editor builds `/notes/` with one directory level per page. Open a subfolder to see its contents. The default site build omits these pages.
 
 Commit the Markdown files and push as usual to publish through the existing GitHub Pages workflow. Saving locally does not commit, push, or deploy. The editor is served only by this loopback server and is not included in the published site. Stop the server with Ctrl-C.
 

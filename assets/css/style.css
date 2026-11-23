@@ -1,4 +1,31 @@
-/* Minimal, native typography with a comfortable reading measure. */
+@font-face {
+  font-family: "Alegreya";
+  src: url("../fonts/alegreya.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya";
+  src: url("../fonts/alegreya-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya SC";
+  src: url("../fonts/alegreya-sc.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/courier-prime.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 }
@@ -37,7 +64,16 @@ button,
 input,
 textarea,
 select {
-  font-family: "Times New Roman", Times, serif;
+  font-family: "Alegreya", Georgia, serif;
+}
+
+h1, h2 {
+  font-family: "Alegreya SC", Georgia, serif;
+  font-weight: 500;
+}
+
+pre, code {
+  font-family: "Courier Prime", monospace;
 }
 
 h1 { font-size: 160%; }
@@ -45,16 +81,18 @@ h2 { font-size: 110%; }
 h3, h4 { font-size: 100%; }
 h2 a { text-decoration: none; }
 
-/* Navigation stays in the text column, after the page's content. */
 .site-footer { margin: 2em 0 1em; }
-.site-nav,
-.social {
+.site-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: .35em 1em;
   margin: 1em 0;
 }
-.site-nav [aria-current="page"] { text-decoration: none; }
+.site-nav a { text-decoration: none; }
+.site-nav a:hover,
+.site-nav a:focus-visible { text-decoration: underline; }
+.site-nav [aria-current="page"] { color: #30343b; }
 
 /* Keep research entries readable as ordinary, untruncated paragraphs. */
 .project { margin: 1.5em 0; }
@@ -90,8 +128,6 @@ summary { cursor: pointer; }
 .essay-toc-h3 { margin-left: 1em; }
 .essay-back { margin-top: 2em; }
 
-.site-nav a,
-.social a,
 .project-link a {
   text-decoration: none;
 }
