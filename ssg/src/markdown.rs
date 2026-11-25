@@ -298,8 +298,8 @@ fn strip_writeup(item: &str) -> (&str, Option<&str>) {
     (item, None)
 }
 
-/// Renders the reading page: `#` is a plain title, `##` opens a collapsible
-/// top-level group, `###` opens a collapsible subgroup within it, and `-`
+/// Renders the reading page: `#` is a plain title, `##` starts a collapsed
+/// top-level group, `###` starts a collapsible subgroup within it, and `-`
 /// items are gathered into that subgroup's list. Plain lines become
 /// paragraphs (with `{: .class}` IAL support), same as `render`.
 pub fn render_reading(src: &str) -> String {
@@ -367,7 +367,7 @@ pub fn render_reading(src: &str) -> String {
         if let Some(text) = trimmed.strip_prefix("## ") {
             close_h1(&mut out, &mut in_ul, &mut in_h2, &mut in_h1);
             out.push_str(&format!(
-                "<details class=\"link-h1\" open>\n<summary><h2 class=\"link-h1-title\">{}</h2></summary>\n",
+                "<details class=\"link-h1\">\n<summary><h2 class=\"link-h1-title\">{}</h2></summary>\n",
                 inline(text.trim(), &refs)
             ));
             in_h1 = true;
