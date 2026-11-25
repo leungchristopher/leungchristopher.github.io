@@ -6,15 +6,32 @@ from pathlib import Path
 import random
 
 OUT = Path(__file__).resolve().parents[2] / "assets/graphics"
-INK = "#59636e"
-FAINT = "#d8dce0"
-ACCENT = "#687f8c"
+INK = "var(--ink)"
+FAINT = "var(--guide)"
+ACCENT = "var(--accent)"
 
 
 def svg(content, title, desc, viewbox="0 0 600 270"):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" role="img" aria-labelledby="title desc">
 <title id="title">{title}</title><desc id="desc">{desc}</desc>
-<rect width="100%" height="100%" fill="#fff"/>
+<style>
+  :root {{
+    --ink: #575653;
+    --guide: #878580;
+    --accent: #24837b;
+    --blue: #205ea6;
+    --red: #af3029;
+  }}
+  @media (prefers-color-scheme: dark) {{
+    :root {{
+      --ink: #cecdc3;
+      --guide: #6f6e69;
+      --accent: #3aa99f;
+      --blue: #66a0c8;
+      --red: #e8705f;
+    }}
+  }}
+</style>
 {content}
 </svg>\n'''
 
@@ -37,7 +54,7 @@ def xor_feature_map():
     def project(x1, x2, z):
         return 420 + 48*x1 + 22*x2, 142 + 17*x1 - 17*x2 - 54*z
     plane = [project(-1,-1,0), project(1,-1,0), project(1,1,0), project(-1,1,0)]
-    bits.append(f'<path d="{path(plane)} Z" fill="#f5f6f7" stroke="{FAINT}" stroke-width="1"/>')
+    bits.append(f'<path d="{path(plane)} Z" fill="{FAINT}" fill-opacity=".15" stroke="{FAINT}" stroke-width="1"/>')
     bits.append(f'<path d="M420 142 L468 159 M420 142 L442 125 M420 142 V72" fill="none" stroke="{INK}" stroke-width="1.1"/>')
     bits.append(f'<text x="472" y="165" font-family="serif" font-size="12" fill="{INK}">x₁</text><text x="443" y="121" font-family="serif" font-size="12" fill="{INK}">x₂</text><text x="424" y="69" font-family="serif" font-size="12" fill="{INK}">z</text>')
     bits.append(f'<text x="492" y="122" font-family="serif" font-size="12" fill="{INK}">z = 0</text>')
@@ -52,7 +69,7 @@ def xor_feature_map():
     for index, (x1, x2) in enumerate(cloud):
         sx, sy = 105 + 48*x1, 140 - 48*x2
         tx, ty = project(x1, x2, x1*x2)
-        color = "#4778a8" if x1*x2 < 0 else "#c05a58"
+        color = "var(--blue)" if x1*x2 < 0 else "var(--red)"
         delay = index * .025
         bits.append(f'<circle cx="{sx:.2f}" cy="{sy:.2f}" r="2.5" fill="{color}" opacity=".88"><animate attributeName="cx" values="{sx:.2f};{tx:.2f};{tx:.2f};{sx:.2f}" keyTimes="0;.32;.68;1" dur="10s" begin="{delay:.3f}s" repeatCount="indefinite"/><animate attributeName="cy" values="{sy:.2f};{ty:.2f};{ty:.2f};{sy:.2f}" keyTimes="0;.32;.68;1" dur="10s" begin="{delay:.3f}s" repeatCount="indefinite"/></circle>')
     return svg("\n".join(bits), "An XOR point cloud mapped into feature space", "A cloud sampled across four XOR quadrants moves under phi of x equals (x1, x2, x1 x2). Blue XOR points and red points from the other class land on opposite sides of the z equals zero plane, the decision boundary for weight vector zero, zero, one.")

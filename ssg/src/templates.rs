@@ -54,7 +54,11 @@ const MATHJAX: &str = r#"<script>
 "#;
 
 pub fn page(p: &Page) -> String {
-    let title_tag = "chris leung";
+    let title_tag = if p.path == "/about/" {
+        format!("{} · {}", p.title, NAME)
+    } else {
+        "chris leung".to_string()
+    };
     let body_class = p
         .body_class
         .as_ref()
@@ -68,9 +72,9 @@ pub fn page(p: &Page) -> String {
             format!("<a href=\"{}\">{}</a>", path, label)
         }
     };
+    let home = nav_link("/", NAME, p.path == "/");
     let nav = [
-        nav_link("/", NAME, p.path == "/"),
-        nav_link("/projects/", "Projects", p.path.starts_with("/projects/")),
+        nav_link("/about/", "About", p.path == "/about/"),
         nav_link("/essays/", "Essays", p.path.starts_with("/essays/")),
         nav_link("/links/", "Recs", p.path.starts_with("/links/")),
         nav_link("/contact/", "Contact", p.path.starts_with("/contact/")),
@@ -89,18 +93,45 @@ pub fn page(p: &Page) -> String {
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link type="application/atom+xml" rel="alternate" href="/feed/essays.xml" title="{site_title} — Essays">
+  <script>
+    try {{
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+    }} catch {{}}
+  </script>
   {mathjax}</head>
 <body{body_class}>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="site-brand">{home}</div>
+      <div class="site-links">
+        {nav}
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>◐</button>
+      </div>
+    </nav>
+  </header>
   <main>
       {content}
   </main>
 
   <footer class="site-footer">
-    <nav class="site-nav" aria-label="Main navigation">
-      {nav}
-    </nav>
     <div>© 2026</div>
   </footer>
+  <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const pageRoot = document.documentElement;
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => pageRoot.dataset.theme ? pageRoot.dataset.theme === 'dark' : systemTheme.matches;
+    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(isDark()));
+    themeToggle.addEventListener('click', () => {{
+      pageRoot.dataset.theme = isDark() ? 'light' : 'dark';
+      syncThemeToggle();
+      try {{ localStorage.setItem('theme', pageRoot.dataset.theme); }} catch {{}}
+    }});
+    systemTheme.addEventListener('change', syncThemeToggle);
+    syncThemeToggle();
+    themeToggle.hidden = false;
+  </script>
 
 </body>
 </html>
@@ -112,6 +143,7 @@ pub fn page(p: &Page) -> String {
         site_title = TITLE,
         mathjax = mathjax,
         body_class = body_class,
+        home = home,
         nav = nav,
         content = p.content,
     )
@@ -194,23 +226,26 @@ pub fn project_card(
     link: &Option<String>,
     link_text: &str,
 ) -> String {
+    let summary = match title.split_once(" · ") {
+        Some((name, date)) => format!("{name} <small>{date}</small>"),
+        None => title.to_owned(),
+    };
     let link_html = match link {
         Some(l) => format!(
-            "<p class=\"project-link\"><a class=\"btn\" href=\"{}\">{}</a></p>",
+            "<p><a href=\"{}\">{}</a></p>",
             l, link_text
         ),
         None => String::new(),
     };
     format!(
-        r#"<div class="project">
-  <div class="project-body">
-    <h3>{title}</h3>
-    <p class="affil">{affil}</p>
-    <p class="desc">{desc}</p>
+        r#"<details class="proj">
+  <summary>{summary}<span class="affil">{affil}</span></summary>
+  <div class="proj-body">
+    <p>{desc}</p>
     {link}
   </div>
-</div>"#,
-        title = title,
+</details>"#,
+        summary = summary,
         affil = affil,
         desc = desc,
         link = link_html,

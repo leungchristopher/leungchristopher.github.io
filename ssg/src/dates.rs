@@ -27,12 +27,12 @@ impl Date {
         format!("{} {} {}", self.d, MONTHS[(self.m - 1) as usize], self.y)
     }
 
-    pub fn dotted(&self) -> String {
-        format!("{:02}.{:02}.{:04}", self.d, self.m, self.y)
+    pub fn calendar_date(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.y, self.m, self.d)
     }
 
     pub fn iso(&self) -> String {
-        format!("{:04}-{:02}-{:02}T00:00:00+00:00", self.y, self.m, self.d)
+        format!("{}T00:00:00+00:00", self.calendar_date())
     }
 
     // Howard Hinnant's civil-from-days, inverse of the above.

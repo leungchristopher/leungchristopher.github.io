@@ -14,3 +14,5 @@ Some fun reads:
 - [Transposons and aging](https://www.science.org/doi/10.1126/scitranslmed.abl6057/)
 - [The data center as a computer](https://andreybleme.com/2026-09-22/luiz-andre-barroso/)
 - [How to do what you love](https://www.paulgraham.com/love.html)
+- [Terry Tao on universality](https://terrytao.wordpress.com/2010/09/14/a-second-draft-of-a-non-technical-article-on-universality/): we like broad, sweeping explanations (tongue-in-cheek). But things are often too simple, elementary even, to succumb to these universal explanations, and too complex to be analysed from a bottom-up, fundamental starting point. A beautiful exposition of the complexity of the world!
+- [Compression is intelligence](https://www.greene.sh/compression-and-intelligence/)

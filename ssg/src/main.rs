@@ -56,7 +56,7 @@ fn main() {
     fs::create_dir_all(&out).unwrap();
     let today = Date::today();
 
-    // ---- Projects data, shared by the home page and /projects/ ----
+    // ---- Research projects for the About page ----
     let projects_src = fs::read_to_string(content.join("data/projects.yml")).unwrap();
     let all_projects = projects::parse(&projects_src);
     let render_cards = |ps: &[&projects::Project]| -> String {
@@ -86,21 +86,37 @@ fn main() {
         write(&out, "/index.html", &templates::page(&page));
     }
 
-    // ---- Projects page ----
+    // ---- About page ----
     {
-        let src = fs::read_to_string(content.join("pages/projects.md")).unwrap();
+        let src = fs::read_to_string(content.join("pages/about.md")).unwrap();
         let (fm, body) = frontmatter::parse(&src);
         let mut directives = HashMap::new();
         directives.insert("projects:all", all_cards.clone());
         let body_html = markdown::render(body, &directives);
         let page = templates::Page {
-            title: fm.get("title").unwrap_or("Projects").to_string(),
-            path: "/projects/".to_string(),
+            title: fm.get("title").unwrap_or("About").to_string(),
+            path: "/about/".to_string(),
             body_class: None,
             math: fm.flag("math"),
             content: templates::home_wrap(&body_html),
         };
-        write(&out, "/projects/index.html", &templates::page(&page));
+        write(&out, "/about/index.html", &templates::page(&page));
+        let redirect = format!(
+            r#"<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>About</title>
+  <link rel="canonical" href="{}/about/">
+  <script>location.replace('/about/' + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=/about/">
+</head>
+<body><a href="/about/">About</a></body>
+</html>
+"#,
+            config::URL
+        );
+        write(&out, "/projects/index.html", &redirect);
     }
 
     // ---- Links page ----
@@ -205,18 +221,18 @@ fn main() {
             .filter(|e| !e.draft)
             .map(|e| {
                 format!(
-                    "<li class=\"essay-item\">\n<a class=\"essay-item-title\" href=\"/essays/{slug}/\">{title}</a>\n<span class=\"essay-item-rule\" aria-hidden=\"true\"></span>\n<time class=\"essay-item-date\" datetime=\"{iso}\">{date}</time>\n</li>",
-                    slug = e.slug, title = e.title, iso = e.date.iso(), date = e.date.dotted()
+                    "<li><a href=\"/essays/{slug}/\"><time datetime=\"{iso}\">{date}</time><span>{title}</span></a></li>",
+                    slug = e.slug, title = e.title, iso = e.date.iso(), date = e.date.calendar_date()
                 )
             })
             .collect::<Vec<_>>()
             .join("\n");
         let content_html = format!(
-            r#"<p><a href="/feed/essays.xml">Subscribe with RSS</a></p>
-
-<ul class="essay-list">
+            r#"<h1>Essays</h1>
+<ul class="essay-list" role="list">
 {items}
-</ul>"#,
+</ul>
+<p class="essay-feed"><a href="/feed/essays.xml">RSS</a></p>"#,
             items = items
         );
         let page = templates::Page {
@@ -287,7 +303,7 @@ fn main() {
         let today_iso = today.iso();
         let mut urls: Vec<(String, String)> = vec![
             ("/".to_string(), today_iso.clone()),
-            ("/projects/".to_string(), today_iso.clone()),
+            ("/about/".to_string(), today_iso.clone()),
             ("/essays/".to_string(), today_iso.clone()),
             ("/links/".to_string(), today_iso.clone()),
             ("/contact/".to_string(), today_iso.clone()),
