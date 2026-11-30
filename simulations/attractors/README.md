@@ -1,8 +1,7 @@
 # Five attractor brushstrokes
 
-`{{attractors}}` places a five-column panel above the homepage text:
-Halvorsen, Lorenz, Aizawa, Chen–Celikovsky, and the original Chua double-scroll. On narrow screens,
-the row scrolls horizontally instead of shrinking the drawings to tiny marks.
+`{{attractors}}` places the Halvorsen attractor above the homepage text.
+The generator also prepares Lorenz, Aizawa, Chen–Celikovsky, and the original Chua double-scroll.
 Each has four independent trajectories and thin gray strokes. Model names
 remain in the accessible descriptions; there are no visible labels.
 
@@ -52,11 +51,11 @@ visually comparable to the faster Lorenz-family flows. The slowdown clock
 pauses while the panel is off screen, the tab is hidden, or reduced motion
 is enabled. Reduced motion and disabled JavaScript display static SVGs.
 
-Each drawing deposits completed segments once onto a fixed 480×420 canvas.
-Resizing only scales this unchanged ink onto its display canvas; repeated
-resizing preserves both the drawing and playback progress. Display resolution
-tracks pixel density. Continued simulation retains only current states and
-a fractional segment, so memory use remains bounded.
+Each drawing deposits completed segments onto an offscreen canvas with the same
+pixel dimensions as its display canvas. Resizing rescales the existing ink once
+and preserves playback progress. Both canvases track pixel density. Continued
+simulation retains only current states and a fractional segment, so memory use
+remains bounded.
 
 ## Regenerate
 

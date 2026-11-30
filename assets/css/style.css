@@ -184,11 +184,11 @@ blockquote {
   width: 100%;
 }
 .attractor-row {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  justify-content: center;
   gap: .65em;
 }
-.attractor { margin: 0; grid-column: 3; color: #100f0f; }
+.attractor { margin: 0; width: 100%; max-width: 240px; color: #100f0f; }
 :root[data-theme="dark"] .attractor-stage { filter: invert(1); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .attractor-stage { filter: invert(1); }

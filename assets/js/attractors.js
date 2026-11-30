@@ -48,11 +48,10 @@
   function createDrawing(figure, model, count, samples, dt, h) {
     var canvas = figure.querySelector('canvas');
     var ink = document.createElement('canvas');
-    ink.width = 480;
-    ink.height = 420;
+    ink.width = 0;
     var ctx = canvas.getContext('2d'), pen = ink.getContext('2d');
     if (!ctx || !pen) return null;
-    var scale, ratio, brushScale, drawn = Array(count).fill(0), tails = [];
+    var brushScale, drawn = Array(count).fill(0), tails = [];
 
     function point(t, i) {
       var offset = (t * samples + i) * 2;
@@ -84,22 +83,21 @@
     }
     function stroke(context, a, b, fraction) {
       var speed = Math.hypot(b[0] - a[0], b[1] - a[1]) / dt;
-      context.lineWidth = (.65 - .25 * speed / (speed + 90)) / brushScale;
+      context.lineWidth = (.95 - .25 * speed / (speed + 90)) / brushScale;
       context.beginPath();
       context.moveTo(a[0], a[1]);
       context.lineTo(a[0] + (b[0] - a[0]) * fraction, a[1] + (b[1] - a[1]) * fraction);
       context.stroke();
     }
     function setup(context) {
-      var transform = context === pen ? 2 : ratio * scale;
-      context.setTransform(transform, 0, 0, transform, 0, 0);
+      context.setTransform(canvas.width / 240, 0, 0, canvas.height / 210, 0, 0);
       context.strokeStyle = getComputedStyle(figure).color;
       context.globalAlpha = .32;
       context.lineCap = 'round';
       context.lineJoin = 'round';
     }
     function paint() {
-      if (!scale) return;
+      if (!ink.width) return;
       var progress = playbackTime() * model.rate / dt;
       var end = Math.floor(progress), fraction = progress - end;
       for (var t = 0; t < count; t++) {
@@ -119,7 +117,7 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.globalAlpha = 1;
-      ctx.drawImage(ink, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(ink, 0, 0);
       setup(ctx);
       if (fraction > 0) for (var t = 0; t < count; t++) {
         if (end < samples - 1) stroke(ctx, point(t, end), point(t, end + 1), fraction);
@@ -127,16 +125,24 @@
       }
     }
     function resize() {
-      var width = figure.querySelector('.attractor-stage').getBoundingClientRect().width;
-      if (!width) return;
-      ratio = Math.min(window.devicePixelRatio || 1, 2);
-      scale = width / 240;
-      if (!brushScale) brushScale = scale;
-      var pixelWidth = Math.round(width * ratio), pixelHeight = Math.round(width * 210 / 240 * ratio);
-      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-        canvas.width = pixelWidth;
-        canvas.height = pixelHeight;
+      var stage = figure.querySelector('.attractor-stage').getBoundingClientRect();
+      if (!stage.width) return;
+      var pixelWidth = Math.max(1, Math.round(stage.width * density));
+      var pixelHeight = Math.max(1, Math.round(stage.height * density));
+      if (ink.width === pixelWidth && ink.height === pixelHeight) return;
+      if (ink.width) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(ink, 0, 0);
       }
+      ink.width = pixelWidth;
+      ink.height = pixelHeight;
+      // shortcut: resizing resamples old ink, replay paths if repeated resizes visibly soften it.
+      if (brushScale) pen.drawImage(canvas, 0, 0, pixelWidth, pixelHeight);
+      brushScale = stage.width / 240;
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
       setup(pen);
       paint();
     }
@@ -147,13 +153,13 @@
     return {paint: paint, resize: resize};
   }
   function resize() {
-    density = Math.min(window.devicePixelRatio || 1, 2);
+    density = window.devicePixelRatio || 1;
     drawings.forEach(function (drawing) { if (drawing) drawing.resize(); });
   }
   function tick(now) {
     frame = 0;
     if (!ready || !visible || document.hidden || motion.matches) return;
-    if (density !== Math.min(window.devicePixelRatio || 1, 2)) resize();
+    if (density !== (window.devicePixelRatio || 1)) resize();
     if (previous !== null) elapsed += Math.min((now - previous) / 1000, .06);
     previous = now;
     drawings.forEach(function (drawing) { if (drawing) drawing.paint(); });
