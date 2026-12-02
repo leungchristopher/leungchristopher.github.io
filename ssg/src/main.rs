@@ -149,32 +149,6 @@ fn main() {
         write(&out, "/contact/index.html", &templates::page(&page));
     }
 
-    // ---- Writeups: intentionally unlisted, no index/feed/sitemap entry ----
-    {
-        let dir = content.join("writeups");
-        if dir.exists() {
-            for path in read_dir_sorted(&dir) {
-                let slug = path.file_stem().unwrap().to_string_lossy().to_string();
-                let src = fs::read_to_string(&path).unwrap();
-                let (fm, body) = frontmatter::parse(&src);
-                let title = fm.get("title").unwrap_or(&slug).to_string();
-                let date = Date::parse(fm.get("date").unwrap_or("1970-01-01")).unwrap();
-                let math = fm.flag("math");
-                let body_html = markdown::render(body, &HashMap::new());
-                let article =
-                    templates::writeup_article(&title, &date.long(), &date.iso(), &body_html);
-                let page = templates::Page {
-                    title,
-                    path: format!("/writeups/{}/", slug),
-                    body_class: None,
-                    math,
-                    content: article,
-                };
-                write(&out, &format!("/writeups/{}/index.html", slug), &templates::page(&page));
-            }
-        }
-    }
-
     // ---- 404 page ----
     {
         let content_html = r#"<h1>Page not found</h1>
@@ -329,20 +303,12 @@ fn main() {
     fs::create_dir_all(out.join("assets/pdf")).unwrap();
     fs::copy(root.join("assets/pdf/ggcl.pdf"), out.join("assets/pdf/ggcl.pdf")).unwrap();
     fs::create_dir_all(out.join("assets/graphics")).unwrap();
-    for name in ["attractors.bin", "halvorsen.svg", "lorenz.svg", "aizawa.svg", "chen-celikovsky.svg", "double-scroll.svg", "rkhs-xor.svg", "rkhs-tophat.svg"] {
+    for name in ["attractors.bin", "halvorsen.svg", "rkhs-xor.svg", "rkhs-tophat.svg"] {
         fs::copy(root.join("assets/graphics").join(name), out.join("assets/graphics").join(name)).unwrap();
     }
     fs::create_dir_all(out.join("assets/js")).unwrap();
     fs::copy(root.join("assets/js/attractors.js"), out.join("assets/js/attractors.js")).unwrap();
-    fs::create_dir_all(out.join("assets/fonts")).unwrap();
-    for name in [
-        "alegreya.woff2", "alegreya-italic.woff2", "alegreya-sc.woff2",
-        "courier-prime.woff2", "alegreya-OFL.txt", "alegreya-sc-OFL.txt",
-        "courier-prime-OFL.txt",
-    ] {
-        let path = Path::new("assets/fonts").join(name);
-        fs::copy(root.join(&path), out.join(&path)).unwrap();
-    }
+    fs::copy(root.join("assets/js/pointer.js"), out.join("assets/js/pointer.js")).unwrap();
     let css_src = fs::read_to_string(root.join("assets/css/style.css")).unwrap();
     write(&out, "/assets/css/style.css", &minify::css(&css_src));
 

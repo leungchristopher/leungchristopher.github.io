@@ -284,20 +284,6 @@ pub fn render(src: &str, directives: &HashMap<&str, String>) -> String {
     out
 }
 
-/// Strips an optional trailing `[[slug]]` writeup marker off a reading-page
-/// list item, returning the remaining text and the essay slug if present.
-fn strip_writeup(item: &str) -> (&str, Option<&str>) {
-    let t = item.trim_end();
-    if let Some(inner) = t.strip_suffix("]]") {
-        if let Some(start) = inner.rfind("[[") {
-            let slug = &inner[start + 2..];
-            let rest = t[..start].trim_end();
-            return (rest, Some(slug));
-        }
-    }
-    (item, None)
-}
-
 /// Renders the reading page: `#` is a plain title, `##` starts a collapsed
 /// top-level group, `###` starts a collapsible subgroup within it, and `-`
 /// items are gathered into that subgroup's list. Plain lines become
@@ -387,14 +373,7 @@ pub fn render_reading(src: &str) -> String {
                 out.push_str("<ul>\n");
                 in_ul = true;
             }
-            let (item, writeup) = strip_writeup(&trimmed[2..]);
-            let mut li = inline(item, &refs);
-            if let Some(slug) = writeup {
-                li.push_str(&format!(
-                    " <a href=\"/writeups/{}/\">[writeup]</a>",
-                    slug
-                ));
-            }
+            let li = inline(&trimmed[2..], &refs);
             out.push_str(&format!("<li>{}</li>\n", li));
             i += 1;
             continue;

@@ -1,40 +1,6 @@
-# Five attractor brushstrokes
+# Halvorsen attractor
 
-`{{attractors}}` places the Halvorsen attractor above the homepage text.
-The generator also prepares Lorenz, Aizawa, Chen–Celikovsky, and the original Chua double-scroll.
-Each has four independent trajectories and thin gray strokes. Model names
-remain in the accessible descriptions; there are no visible labels.
-
-All start together. They begin quickly for two seconds, then share an
-exponential slowdown with a six-second decay time, approaching 2% of their
-initial speeds. The simulated flow still determines variations in drawing
-speed. Strokes remain and trajectories continue without fading or restarting.
-
-## Models
-
-The equations use dimensionless state `(x,y,z)`:
-
-| Model | dx/dt | dy/dt | dz/dt |
-| --- | --- | --- | --- |
-| Halvorsen | `-1.4x-4y-4z-y²` | `-1.4y-4z-4x-z²` | `-1.4z-4x-4y-x²` |
-| Lorenz | `10(y-x)` | `x(28-z)-y` | `xy-(8/3)z` |
-| Aizawa | `(z-.7)x-3.5y` | `3.5x+(z-.7)y` | `.6+.95z-z³/3-(x²+y²)(1+.25z)+.1zx³` |
-| Chen–Celikovsky | `36(y-x)` | `-xz+17y` | `xy-3z` |
-| Chua double-scroll | `15.6(y-x-f(x))` | `x-y+z` | `-28y` |
-
-For Chua, `f(x)=-(5/7)x-(3/14)(abs(x+1)-abs(x-1))`.
-
-Model definitions and parameter references:
-
-- [Halvorsen: TSDynamics implementation documentation](https://el3ssar.github.io/TSDynamics/systems/ode/chaotic-attractors/Halvorsen/).
-- [Lorenz and Aizawa: research supplement, equations S57 and S60](https://journals.aps.org/prxlife/supplemental/10.1103/jc9p-m3rn/si_carto.pdf).
-- [Chen–Celikovsky: attractors 1.1.1 released source](https://pypi.org/project/attractors/1.1.1/#files), `attractors/utils/base.py` and `attractors/data/params.json`.
-- [Chua parameters and equations: Deciphering Dynamical Nonlinearities in Short Time Series Using Recurrent Neural Networks](https://doi.org/10.1038/s41598-019-50625-y).
-
-This panel uses the Chen–Celikovsky equations and parameters in the released
-`attractors` implementation. The Chua view retains the original smooth
-horizontal compression and rotation that makes its lobes resemble an
-infinity sign.
+The homepage displays four trajectories of the [Halvorsen system](https://el3ssar.github.io/TSDynamics/systems/ode/chaotic-attractors/Halvorsen/).
 
 ## Generation and playback
 
@@ -45,9 +11,7 @@ from these states using the same equations and integration step. Projection
 matrices are stored in the generated data so both implementations share
 identical views. Each view fits its paths with room for continued motion.
 
-Per-model initial playback rates in simulation units per second are 1.8,
-2.2, 5.0, 1.8, and 3.75, respectively. This makes the slower Aizawa dynamics
-visually comparable to the faster Lorenz-family flows. The slowdown clock
+Playback starts at 1.8 simulation units per second. The slowdown clock
 pauses while the panel is off screen, the tab is hidden, or reduced motion
 is enabled. Reduced motion and disabled JavaScript display static SVGs.
 

@@ -99,6 +99,7 @@ pub fn page(p: &Page) -> String {
       if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
     }} catch {{}}
   </script>
+  <script src="/assets/js/pointer.js" defer></script>
   {mathjax}</head>
 <body{body_class}>
   <header class="site-header">
@@ -154,24 +155,17 @@ pub fn home_wrap(body_html: &str) -> String {
 }
 
 pub fn attractors() -> String {
-    let mut html = String::from("<div class=\"attractor-panel\" aria-label=\"Halvorsen chaotic attractor\">\n<div class=\"attractor-row\">\n");
-    for (slug, name) in [
-        ("halvorsen", "Halvorsen"),
-        // ("lorenz", "Lorenz"),
-        // ("aizawa", "Aizawa"),
-        // ("chen-celikovsky", "Chen–Celikovsky"),
-        // ("double-scroll", "Chua double-scroll"),
-    ] {
-        html.push_str(&format!(r#"<figure class="attractor">
+    String::from(r#"<div class="attractor-panel" aria-label="Halvorsen chaotic attractor">
+<div class="attractor-row">
+<figure class="attractor">
   <div class="attractor-stage">
-    <img src="/assets/graphics/{slug}.svg" width="240" height="210" alt="Thin trajectories of the {name} attractor">
-    <canvas width="240" height="210" role="img" aria-label="Trajectories of the {name} attractor, gradually slowing to a trickle" hidden></canvas>
+    <img src="/assets/graphics/halvorsen.svg" width="240" height="210" alt="Thin trajectories of the Halvorsen attractor">
+    <canvas width="240" height="210" role="img" aria-label="Trajectories of the Halvorsen attractor, gradually slowing to a trickle" hidden></canvas>
   </div>
 </figure>
-"#));
-    }
-    html.push_str("</div>\n</div>\n<script src=\"/assets/js/attractors.js\"></script>");
-    html
+</div>
+</div>
+<script src="/assets/js/attractors.js"></script>"#)
 }
 
 pub fn essay_article(title: &str, date_long: &str, date_iso: &str, body_html: &str) -> String {
@@ -195,27 +189,6 @@ pub fn essay_article(title: &str, date_long: &str, date_iso: &str, body_html: &s
         date_long = date_long,
         body = body_html,
         toc = ESSAY_TOC,
-    )
-}
-
-pub fn writeup_article(title: &str, date_long: &str, date_iso: &str, body_html: &str) -> String {
-    format!(
-        r#"<article class="essay">
-  <header class="essay-header">
-    <h1 class="essay-title">{title}</h1>
-    <time class="essay-date" datetime="{date_iso}">{date_long}</time>
-  </header>
-
-  <div class="essay-body">
-{body}
-  </div>
-
-  <p class="essay-back"><a href="/">Back to reading</a></p>
-</article>"#,
-        title = title,
-        date_iso = date_iso,
-        date_long = date_long,
-        body = body_html,
     )
 }
 

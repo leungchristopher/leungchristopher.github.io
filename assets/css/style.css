@@ -28,6 +28,54 @@ body {
   overflow-wrap: break-word;
 }
 
+.glass-pointer { display: none; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html.has-glass-pointer, html.has-glass-pointer * { cursor: none; }
+  .has-glass-pointer .glass-pointer {
+    display: block;
+    position: fixed;
+    z-index: 2147483647;
+    top: 0;
+    left: 0;
+    translate: -50% -50%;
+    pointer-events: none;
+    border-radius: 999px;
+    width: 34px;
+    height: 34px;
+    background: rgb(0 0 0 / 3%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 23%, transparent);
+  }
+  .glass-pointer.text-pointer {
+    width: 2px;
+    height: 18px;
+    background: color-mix(in srgb, var(--ink) 56%, transparent);
+  }
+  .glass-pointer::before, .glass-pointer::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 7px;
+    height: 1px;
+    border-radius: 1px;
+    background: inherit;
+    transform: translateX(-50%) scaleX(0);
+  }
+  .glass-pointer::before { top: 0; }
+  .glass-pointer::after { bottom: 0; }
+  .text-pointer::before, .text-pointer::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glass-pointer {
+    transition: width 300ms ease-in-out, height 300ms ease-in-out,
+      background-color 300ms ease-in-out, transform 45ms ease-out;
+  }
+  .glass-pointer::before, .glass-pointer::after {
+    transition: transform 300ms ease-in-out;
+  }
+}
+
 .homepage .home { text-align: justify; }
 
 a:link,

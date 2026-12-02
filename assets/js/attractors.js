@@ -14,36 +14,10 @@
     return Math.min(elapsed, fastSeconds) + trickleRatio * slowed
       + (1 - trickleRatio) * decaySeconds * -Math.expm1(-slowed / decaySeconds);
   }
-  function derivative(id, x, y, z, out) {
-    switch (id) {
-      case 0:
-        out[0] = -1.4 * x - 4 * y - 4 * z - y * y;
-        out[1] = -1.4 * y - 4 * z - 4 * x - z * z;
-        out[2] = -1.4 * z - 4 * x - 4 * y - x * x;
-        break;
-      case 1:
-        out[0] = 10 * (y - x);
-        out[1] = x * (28 - z) - y;
-        out[2] = x * y - 8 / 3 * z;
-        break;
-      case 2:
-        out[0] = (z - .7) * x - 3.5 * y;
-        out[1] = 3.5 * x + (z - .7) * y;
-        out[2] = .6 + .95 * z - z * z * z / 3
-          - (x * x + y * y) * (1 + .25 * z) + .1 * z * x * x * x;
-        break;
-      case 3:
-        out[0] = 36 * (y - x);
-        out[1] = -x * z + 17 * y;
-        out[2] = x * y - 3 * z;
-        break;
-      case 4:
-        var f = -5 / 7 * x - 3 / 14 * (Math.abs(x + 1) - Math.abs(x - 1));
-        out[0] = 15.6 * (y - x - f);
-        out[1] = x - y + z;
-        out[2] = -28 * y;
-        break;
-    }
+  function derivative(x, y, z, out) {
+    out[0] = -1.4 * x - 4 * y - 4 * z - y * y;
+    out[1] = -1.4 * y - 4 * z - 4 * x - z * z;
+    out[2] = -1.4 * z - 4 * x - 4 * y - x * x;
   }
   function createDrawing(figure, model, count, samples, dt, h) {
     var canvas = figure.querySelector('canvas');
@@ -61,10 +35,10 @@
       var x = state[0], y = state[1], z = state[2];
       var a = [], b = [], c = [], d = [];
       for (var k = 0; k < Math.round(dt / h); k++) {
-        derivative(model.id, x, y, z, a);
-        derivative(model.id, x + h / 2 * a[0], y + h / 2 * a[1], z + h / 2 * a[2], b);
-        derivative(model.id, x + h / 2 * b[0], y + h / 2 * b[1], z + h / 2 * b[2], c);
-        derivative(model.id, x + h * c[0], y + h * c[1], z + h * c[2], d);
+        derivative(x, y, z, a);
+        derivative(x + h / 2 * a[0], y + h / 2 * a[1], z + h / 2 * a[2], b);
+        derivative(x + h / 2 * b[0], y + h / 2 * b[1], z + h / 2 * b[2], c);
+        derivative(x + h * c[0], y + h * c[1], z + h * c[2], d);
         x += h / 6 * (a[0] + 2 * b[0] + 2 * c[0] + d[0]);
         y += h / 6 * (a[1] + 2 * b[1] + 2 * c[1] + d[1]);
         z += h / 6 * (a[2] + 2 * b[2] + 2 * c[2] + d[2]);
@@ -73,11 +47,6 @@
     }
     function project(state) {
       var m = model.matrix, x = state[0], y = state[1], z = state[2];
-      if (model.id === 4) {
-        y = .36 * (state[0] + state[2] + 2.6 * state[1]);
-        x = state[0] - .45 * Math.tanh(state[0] / .6);
-        z = 0;
-      }
       return [120 + (m[0] * x + m[1] * y + m[2] * z - model.cx) * model.scale,
               105 - (m[3] * x + m[4] * y + m[5] * z - model.cy) * model.scale];
     }
