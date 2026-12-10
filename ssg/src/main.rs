@@ -308,7 +308,6 @@ fn main() {
     }
     fs::create_dir_all(out.join("assets/js")).unwrap();
     fs::copy(root.join("assets/js/attractors.js"), out.join("assets/js/attractors.js")).unwrap();
-    fs::copy(root.join("assets/js/pointer.js"), out.join("assets/js/pointer.js")).unwrap();
     let css_src = fs::read_to_string(root.join("assets/css/style.css")).unwrap();
     write(&out, "/assets/css/style.css", &minify::css(&css_src));
 

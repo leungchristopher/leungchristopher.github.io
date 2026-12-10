@@ -93,13 +93,6 @@ pub fn page(p: &Page) -> String {
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link type="application/atom+xml" rel="alternate" href="/feed/essays.xml" title="{site_title} — Essays">
-  <script>
-    try {{
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
-    }} catch {{}}
-  </script>
-  <script src="/assets/js/pointer.js" defer></script>
   {mathjax}</head>
 <body{body_class}>
   <header class="site-header">
@@ -107,7 +100,6 @@ pub fn page(p: &Page) -> String {
       <div class="site-brand">{home}</div>
       <div class="site-links">
         {nav}
-        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>◐</button>
       </div>
     </nav>
   </header>
@@ -118,22 +110,6 @@ pub fn page(p: &Page) -> String {
   <footer class="site-footer">
     <div>© 2026</div>
   </footer>
-  <script>
-    const themeToggle = document.querySelector('.theme-toggle');
-    const pageRoot = document.documentElement;
-    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-    const isDark = () => pageRoot.dataset.theme ? pageRoot.dataset.theme === 'dark' : systemTheme.matches;
-    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(isDark()));
-    themeToggle.addEventListener('click', () => {{
-      pageRoot.dataset.theme = isDark() ? 'light' : 'dark';
-      syncThemeToggle();
-      try {{ localStorage.setItem('theme', pageRoot.dataset.theme); }} catch {{}}
-    }});
-    systemTheme.addEventListener('change', syncThemeToggle);
-    syncThemeToggle();
-    themeToggle.hidden = false;
-  </script>
-
 </body>
 </html>
 "#,

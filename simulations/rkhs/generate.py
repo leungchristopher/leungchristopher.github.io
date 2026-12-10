@@ -22,15 +22,6 @@ def svg(content, title, desc, viewbox="0 0 600 270"):
     --blue: #205ea6;
     --red: #af3029;
   }}
-  @media (prefers-color-scheme: dark) {{
-    :root {{
-      --ink: #cecdc3;
-      --guide: #6f6e69;
-      --accent: #3aa99f;
-      --blue: #66a0c8;
-      --red: #e8705f;
-    }}
-  }}
 </style>
 {content}
 </svg>\n'''

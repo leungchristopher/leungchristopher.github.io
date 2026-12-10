@@ -8,6 +8,8 @@ Schools and universities have a knack for convincing people that hard technical 
 
 Some aesthetically pleasing music: [Schoenberg's Verklärte Nacht](https://en.wikipedia.org/wiki/Verkl%C3%A4rte_Nacht), [Brahms's Piano Quartet No. 3](https://en.wikipedia.org/wiki/Piano_Quartet_No._3_%28Brahms%29), and [Rachmaninoff's Suite No. 2 for two pianos](https://en.wikipedia.org/wiki/Suite_No._2_%28Rachmaninoff%29). Also, [Brian Eno's Music for Airports](https://en.wikipedia.org/wiki/Ambient_1:_Music_for_Airports), which was, ironically, too interesting for airports.
 
+Some people whose work I find inspiring: [Greg Hannon](https://en.wikipedia.org/wiki/Gregory_Hannon), [Jürgen Schmidhuber](https://people.idsia.ch/~juergen/), [Geoff Hinton](https://www.cs.toronto.edu/~hinton/), [Vannevar Bush](https://en.wikipedia.org/wiki/Vannevar_Bush), [Chien-Shiung Wu](https://en.wikipedia.org/wiki/Chien-Shiung_Wu), [Richard Hamming](https://www.cs.virginia.edu/~robins/YouAndYourResearch.html), [Eric Kandel](https://www.biochem.cuimc.columbia.edu/profile/eric-kandel-md), and [Karl Friston](https://www.fil.ion.ucl.ac.uk/~karl/).
+
 ## Fun and technical reads
 
 - [Genome-wide RNAi against COVID-19](https://www.nature.com/articles/s42003-023-04589-5): an interesting application of massively parallel siRNA discovery.

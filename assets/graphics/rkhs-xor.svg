@@ -8,15 +8,6 @@
     --blue: #205ea6;
     --red: #af3029;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #cecdc3;
-      --guide: #6f6e69;
-      --accent: #3aa99f;
-      --blue: #66a0c8;
-      --red: #e8705f;
-    }
-  }
 </style>
 <text x="65" y="36" font-family="serif" font-size="14" fill="var(--ink)">input</text>
 <text x="395" y="36" font-family="serif" font-size="14" fill="var(--ink)">φ(x) in feature space</text>
